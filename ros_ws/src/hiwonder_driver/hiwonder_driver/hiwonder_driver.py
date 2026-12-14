@@ -120,7 +120,7 @@ class HiwonderBoard(Node):
         self.imu_timer = self.create_timer(0.05, self.imu_timer_callback)
 
         # Bus servo init
-        self.board.bus_servo_set_position(5, [[1, 500], [2, 500], [3, 500], [4, 500], [5, 500], [6, 200]])
+        self.board.bus_servo_set_position(5, [[1, 500], [2, 688], [3, 124], [4, 124], [5, 500], [6, 200]])
         
         # Buzzer
         self.board.set_buzzer(4000, 0.5, 1, 1)
