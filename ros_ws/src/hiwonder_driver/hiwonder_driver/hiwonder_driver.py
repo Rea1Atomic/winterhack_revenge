@@ -296,11 +296,19 @@ class HiwonderBoard(Node):
         imu_raw_data_ros.linear_acceleration.x = imu_raw_data[1] * 9.80665
         imu_raw_data_ros.linear_acceleration.y = -imu_raw_data[0] * 9.80665
         imu_raw_data_ros.linear_acceleration.z = imu_raw_data[2] * 9.80665
-        imu_raw_data_ros.linear_acceleration_covariance = [0.0] * 9
+        imu_raw_data_ros.linear_acceleration_covariance = [
+            0.04, 0.0, 0.0,
+            0.0, 0.04, 0.0,
+            0.0, 0.0, 0.04,
+        ]
         imu_raw_data_ros.angular_velocity.x = radians(imu_raw_data[4])
         imu_raw_data_ros.angular_velocity.y = radians(-imu_raw_data[3])
         imu_raw_data_ros.angular_velocity.z = radians(imu_raw_data[5])
-        imu_raw_data_ros.angular_velocity_covariance = [0.0] * 9
+        imu_raw_data_ros.angular_velocity_covariance = [
+            0.01, 0.0, 0.0,
+            0.0, 0.01, 0.0,
+            0.0, 0.0, 0.01,
+        ]
 
         imu_raw_data_ros.orientation_covariance[0] = -1
 

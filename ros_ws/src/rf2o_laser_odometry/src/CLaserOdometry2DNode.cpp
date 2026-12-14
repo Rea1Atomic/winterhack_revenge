@@ -218,11 +218,25 @@ void CLaserOdometry2DNode::publish()
   odom.pose.pose.position.y = rf2o_ref.robot_pose_.translation()(1);
   odom.pose.pose.position.z = 0.0;
   odom.pose.pose.orientation = quaternion;
+  odom.pose.covariance.fill(0.0);
+  odom.pose.covariance[0] = 0.08;
+  odom.pose.covariance[7] = 0.08;
+  odom.pose.covariance[14] = 1e6;
+  odom.pose.covariance[21] = 1e6;
+  odom.pose.covariance[28] = 1e6;
+  odom.pose.covariance[35] = 0.1;
   //set the velocity
   odom.child_frame_id = base_frame_id;
   odom.twist.twist.linear.x = rf2o_ref.lin_speed;    //linear speed
   odom.twist.twist.linear.y = 0.0;
   odom.twist.twist.angular.z = rf2o_ref.ang_speed;   //angular speed
+  odom.twist.covariance.fill(0.0);
+  odom.twist.covariance[0] = 0.1;
+  odom.twist.covariance[7] = 0.1;
+  odom.twist.covariance[14] = 1e6;
+  odom.twist.covariance[21] = 1e6;
+  odom.twist.covariance[28] = 1e6;
+  odom.twist.covariance[35] = 0.2;
   //publish the message
   odom_pub->publish(odom);
 

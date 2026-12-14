@@ -30,6 +30,13 @@ def generate_launch_description():
         'move_group.launch.py'
     )
 
+    ekf_fusion_node = Node(
+            package='robot_localization',
+            executable='ekf_node',
+            parameters=[os.path.join(bringup_share, 'ekf.yaml')],
+            remappings=[('odometry/filtered', '/odom')]
+    )
+
     return LaunchDescription([
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(slam_launch_path),
@@ -51,5 +58,7 @@ def generate_launch_description():
 
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(moveit_launch_path),
-        )
+        ),
+
+        # ekf_fusion_node
     ])

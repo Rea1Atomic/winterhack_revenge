@@ -16,7 +16,8 @@ setup(
         ]),
         ('share/' + package_name, [
             'config/nav2_params.yaml',
-            'config/slam.yaml'
+            'config/slam.yaml',
+            'config/ekf.yaml'
         ])
     ],
     install_requires=['setuptools'],

@@ -10,6 +10,8 @@ from ament_index_python.packages import get_package_share_directory
 
 
 def generate_launch_description():
+    bringup_share = get_package_share_directory('winterhack_bringup')
+
     lidar_launch_path = os.path.join(
         get_package_share_directory('oradar_lidar'),
         'launch',
@@ -50,6 +52,13 @@ def generate_launch_description():
             }]
     )
 
+    ekf_fusion_node = Node(
+            package='robot_localization',
+            executable='ekf_node',
+            parameters=[os.path.join(bringup_share, 'ekf.yaml')],
+            remappings=[('odometry/filtered', '/odom')]
+    )
+
     return LaunchDescription([
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(lidar_launch_path)
@@ -63,6 +72,7 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(cam_launch_path)
         ),
+        ekf_fusion_node,
         driver_node,
-        imu_filter_node
+        imu_filter_node,
     ])
